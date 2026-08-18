@@ -1,0 +1,95 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <h2>Gerenciamento de Faturamento (Notas Fiscais)</h2>
+
+  <!-- Mensagens de Feedback -->
+  <div *ngIf="mensagemSucesso" style="color: green; font-weight: bold; margin-bottom: 10px;">
+    {{ mensagemSucesso }}
+  </div>
+  <div *ngIf="mensagemErro" style="color: red; font-weight: bold; margin-bottom: 10px;">
+    {{ mensagemErro }}
+  </div>
+
+  <!-- Bloco de Emissão -->
+  <div style="background-color: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>Emitir Nova Nota Fiscal</h3>
+    
+    <div style="display: flex; gap: 15px; align-items: flex-start;">
+      
+      <div style="flex: 1;">
+        <label>Número Sequencial:</label><br>
+        <input type="number" [(ngModel)]="numeroSequencial" style="width: 100%; padding: 8px;" />
+      </div>
+
+      <div style="flex: 2;">
+        <label>Produto:</label><br>
+        <!-- Loader do Produto -->
+        <div *ngIf="carregando" style="padding: 8px; color: #007bff; font-weight: bold; font-style: italic;">
+          ⏳ Carregando produtos...
+        </div>
+        <!-- Select do Produto -->
+        <select *ngIf="!carregando" [(ngModel)]="produtoIdSelecionado" name="produtoId" style="width: 100%; padding: 8px;">
+          <option [value]="null" disabled selected>Selecione um produto...</option>
+          <option *ngFor="let p of produtos" [value]="p.id">
+            {{ p.codigo }} - {{ p.descricao }} (Saldo: {{ p.saldo }})
+          </option>
+        </select>
+      </div>
+
+      <div style="flex: 1;">
+        <label>Quantidade:</label><br>
+        <input type="number" [(ngModel)]="quantidadeSelecionada" min="1" style="width: 100%; padding: 8px;" />
+      </div>
+
+    </div>
+
+    <!-- Botão de Criar Nota com Validações Visuais -->
+    <button 
+      (click)="criarNota()" 
+      [disabled]="salvandoNota || !numeroSequencial || !produtoIdSelecionado || !quantidadeSelecionada || quantidadeSelecionada <= 0"
+      [style.opacity]="(salvandoNota || !numeroSequencial || !produtoIdSelecionado || !quantidadeSelecionada || quantidadeSelecionada <= 0) ? 0.5 : 1"
+      [style.cursor]="(salvandoNota || !numeroSequencial || !produtoIdSelecionado || !quantidadeSelecionada || quantidadeSelecionada <= 0) ? 'not-allowed' : 'pointer'"
+      style="background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; margin-top: 15px;">
+      {{ salvandoNota ? '⏳ Criando Nota...' : 'Criar Nota Fiscal (Aberta)' }}
+    </button>
+  </div>
+
+  <!-- Tabela de Notas Emitidas -->
+  <h3>Notas Fiscais Emitidas</h3>
+  <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead>
+      <tr style="background-color: #343a40; color: white;">
+        <th style="padding: 10px; border: 1px solid #ccc;">ID</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Número</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Status</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="notas.length === 0">
+        <td colspan="4" style="padding: 10px; text-align: center; border: 1px solid #ccc;">Nenhuma nota fiscal encontrada.</td>
+      </tr>
+      <tr *ngFor="let nota of notas">
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ nota.id }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ nota.numeroSequencial || nota.numero }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;" 
+            [style.color]="nota.status === 'Aberta' ? '#ffc107' : 'green'">
+          {{ nota.status }}
+        </td>
+        <td style="padding: 10px; border: 1px solid #ccc;">
+          
+          <!-- Botão de Imprimir com Validação de Loading -->
+          <button *ngIf="nota.status === 'Aberta'" 
+            (click)="imprimirNota(nota.id)" 
+            [disabled]="imprimindoNotaId === nota.id"
+            [style.opacity]="imprimindoNotaId === nota.id ? 0.5 : 1"
+            [style.cursor]="imprimindoNotaId === nota.id ? 'not-allowed' : 'pointer'"
+            style="background-color: #ffc107; color: black; border: none; padding: 5px 10px; border-radius: 4px; font-weight: bold;">
+            {{ imprimindoNotaId === nota.id ? '⏳ Imprimindo...' : 'Imprimir (Baixar Estoque)' }}
+          </button>
+
+          <span *ngIf="nota.status === 'Fechada'" style="color: gray;">Finalizada</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

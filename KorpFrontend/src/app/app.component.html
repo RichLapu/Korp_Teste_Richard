@@ -1,0 +1,16 @@
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #f8f9fa; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+  <h2 style="margin: 0; color: #333;">Korp - Sistema de Notas Fiscais</h2>
+  
+  <div style="display: flex; gap: 20px;">
+    <!-- Adicionamos a classe base 'nav-link' e o 'routerLinkActive' -->
+    <a routerLink="/produtos" routerLinkActive="active-tab" class="nav-link">
+      Estoque
+    </a>
+    <a routerLink="/notas-fiscais" routerLinkActive="active-tab" class="nav-link">
+      Faturamento
+    </a>
+  </div>
+</nav>
+
+<!-- Aqui é onde o Angular renderiza as telas -->
+<router-outlet></router-outlet>

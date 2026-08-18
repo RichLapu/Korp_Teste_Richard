@@ -1,0 +1,67 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <h2>Gerenciamento de Estoque (Produtos)</h2>
+
+  <!-- Mensagens de Feedback -->
+  <div *ngIf="mensagemSucesso" style="color: green; font-weight: bold; margin-bottom: 10px;">
+    {{ mensagemSucesso }}
+  </div>
+  <div *ngIf="mensagemErro" style="color: red; font-weight: bold; margin-bottom: 10px;">
+    {{ mensagemErro }}
+  </div>
+
+  <!-- Bloco de Cadastro -->
+  <div style="background-color: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>Cadastrar Novo Produto</h3>
+    
+    <div style="display: flex; gap: 15px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <label>Código:</label><br>
+        <input type="text" [(ngModel)]="novoProduto.codigo" style="width: 100%; padding: 8px;" placeholder="Ex: PRD001" />
+      </div>
+
+      <div style="flex: 2;">
+        <label>Descrição:</label><br>
+        <input type="text" [(ngModel)]="novoProduto.descricao" style="width: 100%; padding: 8px;" placeholder="Ex: Teclado Mecânico" />
+      </div>
+
+      <div style="flex: 1;">
+        <label>Saldo Inicial:</label><br>
+        <input type="number" [(ngModel)]="novoProduto.saldo" min="0" style="width: 100%; padding: 8px;" />
+      </div>
+    </div>
+
+    <!-- Botão de Cadastrar Produto com Validações Visuais -->
+    <button 
+      (click)="salvarProduto()" 
+      [disabled]="salvando || !novoProduto.codigo || !novoProduto.descricao || novoProduto.saldo < 0"
+      [style.opacity]="(salvando || !novoProduto.codigo || !novoProduto.descricao || novoProduto.saldo < 0) ? 0.5 : 1"
+      [style.cursor]="(salvando || !novoProduto.codigo || !novoProduto.descricao || novoProduto.saldo < 0) ? 'not-allowed' : 'pointer'"
+      style="background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; margin-top: 15px;">
+      {{ salvando ? '⏳ Cadastrando...' : 'Cadastrar Produto' }}
+    </button>
+  </div>
+
+  <!-- Tabela de Produtos Cadastrados -->
+  <h3>Produtos Cadastrados</h3>
+  <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead>
+      <tr style="background-color: #007bff; color: white;">
+        <th style="padding: 10px; border: 1px solid #ccc;">ID</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Código</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Descrição</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Saldo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="produtos.length === 0">
+        <td colspan="4" style="padding: 10px; text-align: center; border: 1px solid #ccc;">Nenhum produto cadastrado ainda.</td>
+      </tr>
+      <tr *ngFor="let p of produtos">
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ p.id }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ p.codigo }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ p.descricao }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">{{ p.saldo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

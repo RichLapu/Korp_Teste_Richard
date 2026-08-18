@@ -1,0 +1,23 @@
+/* Estilo padrão do link do menu */
+.nav-link {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 4px 4px 0 0; /* Arredonda só a parte de cima */
+  transition: all 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.nav-link:hover {
+  background-color: #e2e6ea;
+  color: #000;
+}
+
+/* Estilo que o Angular vai aplicar AUTOMATICAMENTE na aba atual */
+.active-tab {
+  color: #007bff;
+  font-weight: bold;
+  border-bottom: 3px solid #007bff; /* Contorno azul embaixo indicando a aba ativa */
+  background-color: transparent;
+}

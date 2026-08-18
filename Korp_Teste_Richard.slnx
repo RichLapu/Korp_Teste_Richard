@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InvoiceApi/InvoiceApi.csproj" />
+  <Project Path="StockApi/StockApi.csproj" />
+</Solution>
